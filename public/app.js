@@ -33,8 +33,8 @@ dreamForm.addEventListener('submit', async (e) => {
             body: JSON.stringify({ dream_text: dream }),
         });
 
-
         if (!response.ok) {
+            const data = await response.json();
             showErrorMessage(data.error || 'Failed to process your dream. Please try again.');
             return;
         }
